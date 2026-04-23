@@ -1,0 +1,9 @@
+[package]
+name = "notime"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+spin_sleep = "0.3.2"
+macroquad = "0.4"
+macroquad-profiler = "0.2"
