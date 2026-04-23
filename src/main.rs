@@ -66,12 +66,12 @@ async fn main() {
         if is_key_down(KeyCode::Right) || is_key_down(KeyCode::D) {
             dx += 1.0;
             moved = true;
-            faceLeft = false;
+            face_left = false;
         }
         if is_key_down(KeyCode::Left) || is_key_down(KeyCode::A) {
             dx -= 1.0;
             moved = true;
-            faceLeft = true;
+            face_left = true;
         }
         if is_key_down(KeyCode::Down) || is_key_down(KeyCode::S) {
             dy += 1.0;
@@ -114,7 +114,7 @@ async fn main() {
         let current_frame = animated_sprite.frame();
 
         let tex = if sprint {
-            &runningSheet
+            &running_sheet
         } else {
             if moved { &spritesheet2 } else { &spritesheet }
         };
@@ -126,7 +126,7 @@ async fn main() {
             player_y,
             WHITE,
             DrawTextureParams {
-                flip_x: faceLeft,
+                flip_x: face_left,
                 source: Some(current_frame.source_rect),
                 dest_size: Some(vec2(256.0, 256.0)),
                 ..Default::default()
